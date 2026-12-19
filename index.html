@@ -1,48 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>It Used To Say · Movie line changes</title>
-  <meta name="description" content="A tracker for movie lines that were replaced, muted, or deleted for TV, physical media, and streaming.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link href="css/custom.css" rel="stylesheet">
-</head>
-<body data-page="home">
-  <div data-partial="navbar"></div>
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Discontinued</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+      }
+      .status-card {
+        max-width: 640px;
+      }
+    </style>
+  </head>
+  <body class="bg-body-tertiary">
+    <main class="container py-5">
+      <div class="card status-card mx-auto border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5 text-center">
+          <span class="badge text-bg-secondary rounded-pill mb-3 px-3 py-2">
+            Service Unavailable
+          </span>
+          <h1 class="display-6 fw-semibold mb-3">
+            This site is no longer working
+          </h1>
+          <p class="text-body-secondary fs-5 mb-4">
+            This website has been permanently retired and is no longer accepting
+            requests, logins, or orders.
+          </p>
 
-  <header class="hero">
-    <div class="container">
-      <p class="kicker mb-3">Original line vs. what they play now</p>
-      <h1 class="display-4 mb-3">They changed the line.</h1>
-      <p class="lead text-muted-2 col-lg-8">A simple tracker for movie dialogue that was replaced, muted, or deleted for television, physical media, ratings boards, and streaming platforms.</p>
-      <div class="d-flex flex-wrap gap-2 mt-4">
-        <a class="btn btn-lg btn-accent" href="movies.html">Browse movies</a>
-        <a class="btn btn-lg btn-outline-light" href="versions.html">How edits work</a>
+          <div class="alert alert-light border text-start mb-4" role="status">
+            <div class="fw-semibold mb-1">What to expect</div>
+            <ul class="mb-0 small text-body-secondary">
+              <li>Backend services and APIs have been shut down.</li>
+              <li>No new data is being recorded or processed.</li>
+              <li>If you need records or support, use the contact below.</li>
+            </ul>
+          </div>
+
+          <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+            <a href="mailto:support@example.invalid" class="btn btn-dark px-4">
+              Contact Support
+            </a>
+            <button
+              type="button"
+              id="themeToggle"
+              class="btn btn-outline-secondary px-4"
+            >
+              Toggle Theme
+            </button>
+          </div>
+        </div>
       </div>
-      <p class="meta mt-4 mb-0">
-        Tracking <strong id="stat-changes">—</strong> changes across <strong id="stat-movies">—</strong> movies/videos
-      </p>
-    </div>
-  </header>
+    </main>
 
-  <main class="container py-5">
-    <div class="d-flex justify-content-between align-items-end mb-4">
-      <div>
-        <p class="kicker mb-1">Starter set</p>
-        <h2 class="h3 mb-0">Famous swaps</h2>
-      </div>
-      <a href="movies.html">All movies</a>
-    </div>
-    <div id="featured" class="row g-4"></div>
-  </main>
+    <footer class="container py-4 text-center small text-body-secondary">
+      &copy; <span id="year"></span> Your Organization. All rights reserved.
+    </footer>
 
-  <div data-partial="footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  <script src="js/app.js"></script>
-</body>
+      const toggleBtn = document.getElementById("themeToggle");
+      toggleBtn.addEventListener("click", () => {
+        const html = document.documentElement;
+        const next =
+          html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-bs-theme", next);
+      });
+    </script>
+  </body>
 </html>
